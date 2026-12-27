@@ -1,0 +1,114 @@
+:host {
+  --bg: #0e1012;
+  --card: #15181b;
+  --line: #2c3237;
+  --text: #f2f0ea;
+  --muted: #959da5;
+  --mint: #4ee6a8;
+  --crimson: #e5384f;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+
+
+h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 0.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  font: 700 clamp(2.25rem, 7vw, 4.5rem)/1.05 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--mint);
+}
+
+.demo {
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font: 0.85rem/2.2 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.demo:hover { border-color: var(--mint); }
+
+h3 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font: 700 1.35rem/1.25 var(--display);
+}
+
+h3::before {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--mint);
+  font: 500 0.75rem/1.4 var(--mono);
+}
+
+p {
+  margin: 0;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+
+pre {
+  margin: 0.75rem 0 0;
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--mint);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* crimson highlight on the live Async card */
+.demo:nth-of-type(4) { border-left: 3px solid var(--crimson); }
+
+/* section markers */
+.demo:nth-of-type(1) h3::before { content: '01 // DATE'; }
+.demo:nth-of-type(2) h3::before { content: '02 // PARAMETERS'; }
+.demo:nth-of-type(3) h3::before { content: '03 // CHAINING'; }
+.demo:nth-of-type(4) h3::before { content: '04 // ASYNC'; }
+.demo:nth-of-type(5) h3::before { content: '05 // CURRENCY'; }
+.demo:nth-of-type(6) h3::before { content: '06 // SLICE'; }
+.demo:nth-of-type(7) h3::before { content: '07 // DECIMAL'; }
+.demo:nth-of-type(8) h3::before { content: '08 // MORE PIPES'; }
+.demo:nth-of-type(9) h3::before { content: '09 // KEYVALUE'; }
+.demo:nth-of-type(10) h3::before { content: '10 // I18NPLURAL'; }
+.demo:nth-of-type(11) h3::before { content: '11 // I18NSELECT'; }
+
+label { display: block; margin-bottom: 0.75rem; }
+
+input, button {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.25rem 0.75rem;
+}
+
+input { display: block; width: 100%; }
+
+button { margin: 0.5rem 0.5rem 0 0; cursor: pointer; }
+button:hover:enabled { border-color: var(--mint); }
+button:disabled { color: var(--muted); cursor: not-allowed; }
+button.active { border-color: var(--crimson); background: var(--crimson); }
+
+input:focus-visible, button:focus-visible { outline: 2px solid var(--mint); }
